@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Etch-A-Sketch</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1 {
+      margin: 20px 0;
+      font-size: 2.5rem;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+    }
+
+    .controls {
+      display: flex;
+      gap: 15px;
+      margin: 20px 0;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    button, input[type="number"] {
+      background: rgba(255, 255, 255, 0.15);
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 12px;
+      padding: 10px 20px;
+      color: #fff;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    button:hover, input[type="number"]:hover {
+      background: rgba(255, 255, 255, 0.3);
+      transform: scale(1.05);
+    }
+
+    input[type="number"] {
+      width: 80px;
+      text-align: center;
+    }
+
+    #grid {
+      display: grid;
+      width: 500px;
+      height: 500px;
+      background: #fff;
+      border: 4px solid #fff;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+      border-radius: 15px;
+      overflow: hidden;
+    }
+
+    .cell {
+      border: 1px solid #eee;
+      background: #fff;
+      transition: background 0.2s;
+    }
+
+    /* WhatsApp Button */
+    .whatsapp-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 24px;
+      background-color: #25D366;
+      color: white;
+      text-decoration: none;
+      font-size: 18px;
+      font-weight: bold;
+      border-radius: 50px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      transition: transform 0.3s, box-shadow 0.3s;
+      margin-top: 40px;
+    }
+
+    .whatsapp-icon {
+      width: 24px;
+      height: 24px;
+    }
+
+    .whatsapp-button:hover {
+      transform: translateY(-2px) scale(1.05);
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    @media (max-width: 600px) {
+      #grid {
+        width: 90vw;
+        height: 90vw;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>Etch-A-Sketch 🎨</h1>
+
+  <div class="controls">
+    <button onclick="setMode('black')">Black</button>
+    <button onclick="setMode('rainbow')">Rainbow</button>
+    <button onclick="setMode('eraser')">Eraser</button>
+    <button onclick="clearGrid()">Clear</button>
+    <input type="number" id="sizeInput" min="4" max="64" value="16">
+    <button onclick="setSize()">Set Size</button>
+  </div>
+
+  <div id="grid"></div>
+
+  <a href="https://chat.whatsapp.com/IGtnHGr4cFnKGACDrGoJxA?mode=ac_t" 
+     class="whatsapp-button" target="_blank">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" 
+         alt="WhatsApp Icon" class="whatsapp-icon">
+    Join our small group for junior devs
+  </a>
+
+  <script>
+    let currentMode = 'black';
+    let gridSize = 16;
+
+    const grid = document.getElementById('grid');
+
+    function createGrid(size) {
+      grid.innerHTML = '';
+      grid.style.gridTemplateColumns = `repeat(${size}, 1fr)`;
+      grid.style.gridTemplateRows = `repeat(${size}, 1fr)`;
+
+      for (let i = 0; i < size * size; i++) {
+        const cell = document.createElement('div');
+        cell.classList.add('cell');
+        cell.addEventListener('mouseover', colorCell);
+        grid.appendChild(cell);
+      }
+    }
+
+    function colorCell(e) {
+      if (currentMode === 'black') {
+        e.target.style.background = '#333';
+      } else if (currentMode === 'rainbow') {
+        e.target.style.background = `hsl(${Math.random() * 360}, 100%, 50%)`;
+      } else if (currentMode === 'eraser') {
+        e.target.style.background = '#fff';
+      }
+    }
+
+    function setMode(mode) {
+      currentMode = mode;
+    }
+
+    function clearGrid() {
+      const cells = document.querySelectorAll('.cell');
+      cells.forEach(cell => cell.style.background = '#fff');
+    }
+
+    function setSize() {
+      const input = document.getElementById('sizeInput');
+      const newSize = parseInt(input.value);
+      if (newSize >= 4 && newSize <= 64) {
+        gridSize = newSize;
+        createGrid(gridSize);
+      } else {
+        alert("Size must be between 4 and 64");
+      }
+    }
+
+    // Init
+    createGrid(gridSize);
+  </script>
+</body>
+</html>
